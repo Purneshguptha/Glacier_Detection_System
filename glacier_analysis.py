@@ -113,6 +113,12 @@ def main():
             st.write(f"Total number of glaciers: {len(df)}")
             st.write(f"Number of continents: {df['Continent'].nunique()}")
             st.write(f"Total glacier area: {df['Glacier Area'].sum():.2f} km²")
+
+            # Add information about missing data
+            st.subheader("Data Quality Report")
+            missing_values = df[['Glacier Area', 'Minimum Elevation', 'Mean Elevation', 'Maximum Elevation']].isnull().sum()
+            st.write("Missing values in key columns:")
+            st.write(missing_values[missing_values > 0])
             
             # Create tabs for different analyses
             tab1, tab2 = st.tabs(["Statistical Analysis", "Detailed Data"])
@@ -122,13 +128,16 @@ def main():
                 analysis_fig = create_glacier_analysis(df)
                 if analysis_fig:
                     st.pyplot(analysis_fig)
+                    elevation_data_count = len(df[['Minimum Elevation', 'Mean Elevation', 'Maximum Elevation']].dropna())
+                    st.caption(f"Note: The elevation analysis is based on {elevation_data_count} out of {len(df)} glaciers with complete elevation data.")
                 
                 # Additional statistics
                 col1, col2, col3 = st.columns(3)
                 with col1:
                     st.metric("Average Glacier Area", f"{df['Glacier Area'].mean():.2f} km²")
                 with col2:
-                    st.metric("Average Elevation", f"{df['Mean Elevation'].mean():.0f} m")
+                    mean_elevation_data = df['Mean Elevation'].dropna()
+                    st.metric("Average Elevation", f"{mean_elevation_data.mean():.0f} m", help=f"Calculated from {len(mean_elevation_data)} glaciers with mean elevation data.")
                 with col3:
                     st.metric("Most Common Continent", df['Continent'].mode()[0])
             

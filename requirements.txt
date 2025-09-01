@@ -6,4 +6,5 @@ seaborn>=0.11.0
 streamlit>=1.0.0
 Pillow>=8.0.0
 folium>=0.12.0
-streamlit-folium>=0.11.0 
+streamlit-folium>=0.11.0
+cartopy>=0.20.0
